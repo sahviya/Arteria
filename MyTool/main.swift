@@ -1,11 +1,12 @@
 import Foundation
 
-//let prod = Product(id: 101, name: "Shoes", price: 3489, quantity: 1)
-//print ("Product ID: \(prod.id)")
-//
-
 print("-------------WELCOME TO MARKETMATE--------------")
+
+
 var choice = 0
+var products: [Product] = []
+
+
 while choice != 7 {
     
     print("""
@@ -22,9 +23,6 @@ while choice != 7 {
     choice = getIntInput()
     print("You Selected: \(choice)")
 
-    print("You Selected : \(choice)")
-    var products: [Product] = []
-    
     switch choice{
     case 1 : print("Add product Selected")
         
@@ -60,14 +58,110 @@ while choice != 7 {
                 print("ID: \(product.id)")
                 print("Name: \(product.name)")
                 print("Price: \(product.price)")
-                print("Quantity: \(product.quantity)")
+               
+                print("Qusntity: \(product.quantity)")
             }
         }
         
     case 3 : print("Search Product")
+        
+        
+        print("Enter Product ID to search: ")
+        let searchID = getIntInput()
+        
+        if let product = products.first(where: {$0.id == searchID}){
+            print("Product Found!")
+            print("ID: \(product.id)")
+            print("Name: \(product.name)")
+            print("Price: \(product.price)")
+            print("Quantity: \(product.quantity)")
+        }
+        else {
+            print("Product Not Found!")
+        }
     case 4 : print("Update Product")
+        
+        print("Enter Product ID to Update: ")
+        let updateID = getIntInput()
+        
+        if let index = products.firstIndex(where: { $0.id == updateID }) {
+            
+            print("Enter New Product Name:")
+            products[index].name = getStringInput()
+
+            print("Enter New Price:")
+            products[index].price = getDoubleInput()
+
+            print("Enter New Quantity:")
+            products[index].quantity = getIntInput()
+
+            print("Product Updated Successfully!")
+
+        } else {
+            print("Product Not Found!")
+        }
+
+
     case 5 : print("Delete Product")
+        print("Enter Product ID to Delete:")
+            let deleteID = getIntInput()
+
+            if let index = products.firstIndex(where: { $0.id == deleteID }) {
+
+                products.remove(at: index)
+
+                print("Product Deleted Successfully!")
+
+            } else {
+                print("Product Not Found!")
+            }
     case 6 : print("Manage Sales")
+        print("--------- AVAILABLE PRODUCTS ---------")
+
+            if products.isEmpty {
+                print("No products available!")
+
+            } else {
+
+                for product in products {
+                    print("""
+                    ID: \(product.id)
+                    Name: \(product.name)
+                    Price: ₹\(product.price)
+                    Available Quantity: \(product.quantity)
+                    ----------------------------
+                    """)
+                }
+
+                print("Enter Product ID to Purchase:")
+                let saleID = getIntInput()
+
+                if let index = products.firstIndex(where: { $0.id == saleID }) {
+
+                    print("Enter Quantity to Purchase:")
+                    let saleQuantity = getIntInput()
+
+                    if saleQuantity > 0 && saleQuantity <= products[index].quantity {
+
+                        let total = products[index].price * Double(saleQuantity)
+
+                        products[index].quantity -= saleQuantity
+
+                        print("--------- SALES RECEIPT ---------")
+                        print("Product: \(products[index].name)")
+                        print("Quantity Purchased: \(saleQuantity)")
+                        print("Total Amount: ₹\(total)")
+                        print("Remaining Stock: \(products[index].quantity)")
+                        print("Thank you for shopping!")
+
+                    } else {
+                        print("Invalid Quantity or Insufficient Stock!")
+                    }
+
+                } else {
+                    print("Product Not Found!")
+                }
+            }
     case 7 : print("Exiting Market Mate.. THANK YOU VISIT AGAIN")
     default : print("Invalid Choice!! ")
     }

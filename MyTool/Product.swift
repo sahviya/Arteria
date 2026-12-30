@@ -6,7 +6,7 @@
 //
 struct Product {
     let id : Int
-    let name : String
+    var name : String
     var price : Double
     var quantity : Int
 }
